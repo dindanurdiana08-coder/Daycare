@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Daycare —DayCare</title>
+<title>Nama Daycare Anda — Bright Minds Brighter Tomorrows</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -155,13 +155,7 @@ button,input,select,textarea{font-family:inherit}
   text-align:center;box-shadow:var(--shadow);
   display:flex;flex-direction:column;justify-content:space-between;
 }
-.testi-quote{font-size:14.5px;color:var(--ink);font-style:italic;margin-bottom:20px}
-.testi-avatar{
-  width:56px;height:56px;border-radius:50%;margin:0 auto 10px;
-  display:grid;place-items:center;font-weight:700;font-size:18px;color:var(--sage-deep);
-}
 .testi-name{font-weight:700;font-size:15px;color:var(--ink)}
-.stars{color:var(--amber);font-size:15px;letter-spacing:2px;margin-top:4px}
 
 /* Footer */
 .footer{
@@ -174,24 +168,9 @@ button,input,select,textarea{font-family:inherit}
   display:grid;grid-template-columns:1.25fr 0.8fr 1fr 1.2fr;gap:32px;
 }
 .footer p.f-desc{font-size:13.5px;color:var(--muted);margin:14px 0 18px;max-width:250px}
-.socials{display:flex;gap:10px}
-.soc-btn{
-  width:34px;height:34px;border-radius:50%;background:#fff;
-  border:1px solid rgba(47,93,70,.14);display:grid;place-items:center;
-  font-size:13px;font-weight:700;color:var(--sage-deep);
-}
 .footer h4{font-family:'Fraunces',serif;font-size:16px;color:var(--sage-deep);margin-bottom:14px}
 .footer ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--muted)}
 .footer ul a:hover{color:var(--sage-deep)}
-.news-form{display:flex;gap:8px;margin-top:12px}
-.news-form input{
-  flex:1;min-width:0;padding:11px 16px;border-radius:999px;
-  border:1px solid rgba(47,93,70,.2);background:#fff;font-size:13.5px;outline:none;
-}
-.news-form button{
-  width:42px;height:42px;border-radius:50%;border:none;
-  background:var(--sage-btn);color:#fff;font-size:17px;cursor:pointer;flex-shrink:0;
-}
 .footer-bottom{
   max-width:1040px;margin:40px auto 0;padding-top:20px;
   border-top:1px solid rgba(47,93,70,.12);
@@ -199,7 +178,16 @@ button,input,select,textarea{font-family:inherit}
   font-size:12.5px;color:var(--muted);
 }
 
-/* Modal Enroll */
+a.btn-enroll:hover,a.btn-dark:hover{color:#fff}
+button.prog-card{font:inherit;color:inherit;cursor:pointer;width:100%}
+.prog-card:focus-visible{outline:3px solid var(--sage-deep);outline-offset:3px}
+.prog-hint{margin-top:12px;font-size:12.5px;font-weight:700;color:var(--sage-btn)}
+.photo{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--sage-soft);display:grid;place-items:center;text-align:center;padding:0;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo b{display:block;font-size:44px}
+#modalPhoto .photo{margin:0}
+
+/* Modal foto */
 .modal-ov{
   position:fixed;inset:0;background:rgba(20,36,28,.48);backdrop-filter:blur(4px);
   display:none;align-items:center;justify-content:center;padding:18px;z-index:100;
@@ -212,19 +200,6 @@ button,input,select,textarea{font-family:inherit}
 .modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .modal-top h3{font-size:22px;color:var(--sage-deep)}
 .close-x{background:none;border:none;font-size:24px;cursor:pointer;color:var(--muted)}
-.field{margin-bottom:14px}
-.field label{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:var(--ink)}
-.field input,.field select,.field textarea{
-  width:100%;padding:11px 14px;border-radius:12px;
-  border:1px solid rgba(47,93,70,.22);font-size:14px;outline:none;
-}
-.field input:focus,.field select:focus{border-color:var(--sage-deep)}
-.toast{
-  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
-  background:var(--sage-deep);color:#fff;padding:12px 22px;border-radius:999px;
-  font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:200;
-}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 @media(max-width:900px){
   .prog-grid{grid-template-columns:repeat(2,1fr)}
@@ -251,7 +226,7 @@ button,input,select,textarea{font-family:inherit}
       </svg>
       <div>
         <div class="brand-name">DayCare</div>
-        <div class="brand-sub" data-i18n="tagline">DayCare</div>
+        <div class="brand-sub" data-i18n="tagline">A Brighter Tomorrow</div>
       </div>
     </a>
 
@@ -265,7 +240,7 @@ button,input,select,textarea{font-family:inherit}
 
     <div class="nav-right">
       <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language">🌐 <span id="langLabel">EN</span> ▾</button>
-      <button type="button" class="btn-enroll" onclick="openModal()" data-i18n="enroll_now">Enroll Now</button>
+      <a class="btn-enroll js-wa" href="https://wa.me/6289668163746?text=Halo%2C%20saya%20ingin%20bertanya%20tentang%20pendaftaran%20daycare." target="_blank" rel="noopener" data-i18n="enroll_now">Daftar via WhatsApp</a>
       <button type="button" class="burger" id="burgerBtn" aria-label="Menu">☰</button>
     </div>
   </nav>
@@ -274,7 +249,7 @@ button,input,select,textarea{font-family:inherit}
 <section class="hero" id="hero">
   <div class="hero-inner">
     <div class="kicker" data-i18n="kicker">PLAY • LEARN • GROW</div>
-    <h1 data-i18n="hero_title">DayCare</h1>
+    <h1 data-i18n="hero_title">Bright Minds Brighter Tomorrows</h1>
     <p class="lead" data-i18n="hero_lead">A safe and joyful place for children to learn, explore and grow through love and creativity.</p>
     <button type="button" class="btn-dark" onclick="document.getElementById('programs').scrollIntoView()">
       <span data-i18n="discover_btn">Discover Our Programs</span> →
@@ -339,10 +314,8 @@ button,input,select,textarea{font-family:inherit}
   <div class="about-inner">
     <div>
       <h2 data-i18n="about_title">About us</h2>
-      <p data-i18n="about_body">DayCare, we provide a warm, nurturing and creative environment for children aged 3 to 12. Our goal is to support every child's unique journey with caring teachers, meaningful activities and a strong foundation for a brighter future.</p>
-      <button type="button" class="btn-dark" onclick="openModal()" style="margin-top:22px">
-        <span data-i18n="learn_more">Learn More About Us</span> →
-      </button>
+      <p data-i18n="about_body">At DayCare, we provide a warm, nurturing and creative environment for children aged 3 to 12. Our goal is to support every child's unique journey with caring teachers, meaningful activities and a strong foundation for a brighter future.</p>
+      <a class="btn-dark js-wa" href="https://wa.me/6289668163746?text=Halo%2C%20saya%20ingin%20bertanya%20tentang%20pendaftaran%20daycare." target="_blank" rel="noopener" style="margin-top:22px" data-i18n="learn_more">Tanya Kami di WhatsApp</a>
     </div>
 
     <svg class="about-art" viewBox="0 0 440 280" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -369,70 +342,60 @@ button,input,select,textarea{font-family:inherit}
 <section class="programs" id="programs">
   <h2 data-i18n="programs_title">Our Programs</h2>
   <div class="prog-grid">
-    <div class="prog-card">
+    <button type="button" class="prog-card" data-p="1" aria-haspopup="dialog">
       <div class="prog-circle" style="background:var(--peach)">
         <span style="font-size:34px">🎨</span>
       </div>
       <div class="prog-title" data-i18n="p1_title">Creative Learning</div>
       <div class="prog-desc" data-i18n="p1_desc">Art, music and imagination</div>
-    </div>
+      <div class="prog-hint" data-i18n="see_photo">Lihat foto kegiatan</div>
+    </button>
 
-    <div class="prog-card">
+    <button type="button" class="prog-card" data-p="2" aria-haspopup="dialog">
       <div class="prog-circle" style="background:var(--sky)">
         <span style="font-size:34px">📖</span>
       </div>
       <div class="prog-title" data-i18n="p2_title">Early Education</div>
       <div class="prog-desc" data-i18n="p2_desc">Strong foundation for the future</div>
-    </div>
+      <div class="prog-hint" data-i18n="see_photo">Lihat foto kegiatan</div>
+    </button>
 
-    <div class="prog-card">
+    <button type="button" class="prog-card" data-p="3" aria-haspopup="dialog">
       <div class="prog-circle" style="background:var(--butter)">
         <span style="font-size:34px">🌱</span>
       </div>
       <div class="prog-title" data-i18n="p3_title">Outdoor Activities</div>
       <div class="prog-desc" data-i18n="p3_desc">Explore, play and grow</div>
-    </div>
+      <div class="prog-hint" data-i18n="see_photo">Lihat foto kegiatan</div>
+    </button>
 
-    <div class="prog-card">
+    <button type="button" class="prog-card" data-p="4" aria-haspopup="dialog">
       <div class="prog-circle" style="background:#DCE6F7">
         <span style="font-size:34px">🧩</span>
       </div>
       <div class="prog-title" data-i18n="p4_title">Life Skills</div>
       <div class="prog-desc" data-i18n="p4_desc">Build confidence and independence</div>
-    </div>
+      <div class="prog-hint" data-i18n="see_photo">Lihat foto kegiatan</div>
+    </button>
   </div>
 </section>
 
 <section class="testimonials" id="testimonials">
   <div class="testimonials-inner">
-    <h2 data-i18n="testi_title">What Parents Say</h2>
+    <h2 data-i18n="testi_title">Ruangan Daycare Kami</h2>
     <div class="testi-grid">
-      <div class="testi-card">
-        <p class="testi-quote" data-i18n="t1_quote">"A wonderful and caring environment for kids. My child loves coming here every day!"</p>
-        <div>
-          <div class="testi-avatar" style="background:#FCE7F3">SJ</div>
-          <div class="testi-name">Sarah Johnson</div>
-          <div class="stars">★★★★★</div>
-        </div>
-      </div>
-
-      <div class="testi-card">
-        <p class="testi-quote" data-i18n="t2_quote">"The teachers are amazing and really understand children's needs. Highly recommended!"</p>
-        <div>
-          <div class="testi-avatar" style="background:#DBEAFE">MB</div>
-          <div class="testi-name">Michael Brown</div>
-          <div class="stars">★★★★★</div>
-        </div>
-      </div>
-
-      <div class="testi-card">
-        <p class="testi-quote" data-i18n="t3_quote">"My daughter has grown so much in confidence and creativity. We are so happy!"</p>
-        <div>
-          <div class="testi-avatar" style="background:#FEF3C7">ED</div>
-          <div class="testi-name">Emily Davis</div>
-          <div class="stars">★★★★★</div>
-        </div>
-      </div>
+      <figure class="testi-card">
+        <div class="photo" data-src="foto/ruang-bermain.jpg" data-icon="🧸"></div>
+        <figcaption class="testi-name" data-i18n="r_bermain">Ruang Bermain</figcaption>
+      </figure>
+      <figure class="testi-card">
+        <div class="photo" data-src="foto/ruang-belajar.jpg" data-icon="📚"></div>
+        <figcaption class="testi-name" data-i18n="r_belajar">Ruang Belajar</figcaption>
+      </figure>
+      <figure class="testi-card">
+        <div class="photo" data-src="foto/ruang-tidur.jpg" data-icon="🛏️"></div>
+        <figcaption class="testi-name" data-i18n="r_tidur">Ruang Tidur</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -446,17 +409,11 @@ button,input,select,textarea{font-family:inherit}
           <path d="M20 31C20 31 12.5 25.8 12.5 20.5C12.5 18.2 14.3 16.5 16.4 16.5C18 16.5 19.3 17.4 20 18.7C20.7 17.4 22 16.5 23.6 16.5C25.7 16.5 27.5 18.2 27.5 20.5C27.5 25.8 20 31 20 31Z" fill="#DCEBD5" stroke="#2F5D46" stroke-width="2"/>
         </svg>
         <div>
-          <div class="brand-name">DayCare/div>
+          <div class="brand-name">DayCare</div>
           <div class="brand-sub" data-i18n="tagline">A Brighter Tomorrow</div>
         </div>
       </a>
       <p class="f-desc" data-i18n="footer_desc">A safe and joyful place for children to learn, explore and grow.</p>
-      <div class="socials">
-        <a href="#contact" class="soc-btn" aria-label="Facebook">f</a>
-        <a href="#contact" class="soc-btn" aria-label="Instagram">◎</a>
-        <a href="#contact" class="soc-btn" aria-label="YouTube">▶</a>
-        <a href="#contact" class="soc-btn" aria-label="Twitter">𝕏</a>
-      </div>
     </div>
 
     <div>
@@ -481,159 +438,121 @@ button,input,select,textarea{font-family:inherit}
     </div>
 
     <div>
-      <h4 data-i18n="news_title">Newsletter</h4>
-      <p style="font-size:13px;color:var(--muted)" data-i18n="news_desc">Subscribe to get the latest news and updates.</p>
-      <form class="news-form" id="newsForm">
-        <input type="email" id="newsEmail" placeholder="Your email address" required>
-        <button type="submit" aria-label="Subscribe">→</button>
-      </form>
+      <h4 data-i18n="contact_title">Hubungi Kami</h4>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px">WhatsApp: 0896-6816-3746</p>
+      <a class="btn-enroll js-wa" href="https://wa.me/6289668163746?text=Halo%2C%20saya%20ingin%20bertanya%20tentang%20pendaftaran%20daycare." target="_blank" rel="noopener" style="display:inline-block" data-i18n="chat">Chat WhatsApp</a>
     </div>
   </div>
 
   <div class="footer-bottom">
-    <span>© 2026 Little Learners. All rights reserved.</span>
+    <span>© 2026 DayCare. All rights reserved.</span>
     <span>🌐 <span id="footLang">EN</span></span>
   </div>
 </footer>
 
-<!-- Modal Pendaftaran Daycare -->
-<div class="modal-ov" id="enrollModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-ov" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-box">
     <div class="modal-top">
-      <h3 id="modalTitle" data-i18n="enroll_now">Enroll Now</h3>
-      <button type="button" class="close-x" onclick="closeModal()" aria-label="Close">×</button>
+      <h3 id="modalTitle"></h3>
+      <button type="button" class="close-x" id="closeBtn" aria-label="Tutup">×</button>
     </div>
-    <form id="enrollForm">
-      <div class="field">
-        <label for="childName" data-i18n="f_child">Child's Name</label>
-        <input type="text" id="childName" required placeholder="e.g. Rafa">
-      </div>
-      <div class="field">
-        <label for="childAge" data-i18n="f_age">Child's Age</label>
-        <select id="childAge">
-          <option value="3-4">3 - 4 years</option>
-          <option value="5-6">5 - 6 years</option>
-          <option value="7-9">7 - 9 years</option>
-          <option value="10-12">10 - 12 years</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="parentPhone" data-i18n="f_phone">Parent Name / WhatsApp</label>
-        <input type="text" id="parentPhone" required placeholder="e.g. Dina - 0812xxxxxxxx">
-      </div>
-      <button type="submit" class="btn-enroll" style="width:100%;padding:12px" data-i18n="f_submit">Submit Registration</button>
-    </form>
+    <div id="modalPhoto"></div>
   </div>
 </div>
-
-<div class="toast" id="toast" role="status"></div>
 
 <script>
 const I18N = {
   en: {
     tagline:"A Brighter Tomorrow",
     nav_home:"Home",nav_about:"About",nav_programs:"Programs",nav_gallery:"Gallery",nav_contact:"Contact",
-    enroll_now:"Enroll Now",
+    enroll_now:"Enroll via WhatsApp",
     kicker:"PLAY • LEARN • GROW",
-    hero_title:"DayCare",
+    hero_title:"Bright Minds Brighter Tomorrows",
     hero_lead:"A safe and joyful place for children to learn, explore and grow through love and creativity.",
     discover_btn:"Discover Our Programs",
     about_title:"About us",
-    about_body:"At Little Learners, we provide a warm, nurturing and creative environment for children aged 3 to 12. Our goal is to support every child's unique journey with caring teachers, meaningful activities and a strong foundation for a brighter future.",
-    learn_more:"Learn More About Us",
+    about_body:"At DayCare, we provide a warm, nurturing and creative environment for children aged 3 to 12. Our goal is to support every child's unique journey with caring teachers, meaningful activities and a strong foundation for a brighter future.",
+    learn_more:"Ask Us on WhatsApp",
     programs_title:"Our Programs",
     p1_title:"Creative Learning",p1_desc:"Art, music and imagination",
     p2_title:"Early Education",p2_desc:"Strong foundation for the future",
     p3_title:"Outdoor Activities",p3_desc:"Explore, play and grow",
     p4_title:"Life Skills",p4_desc:"Build confidence and independence",
-    testi_title:"What Parents Say",
-    t1_quote:'"A wonderful and caring environment for kids. My child loves coming here every day!"',
-    t2_quote:'"The teachers are amazing and really understand children\'s needs. Highly recommended!"',
-    t3_quote:'"My daughter has grown so much in confidence and creativity. We are so happy!"',
+    testi_title:"Our Daycare Rooms",r_bermain:"Playroom",r_belajar:"Study Room",r_tidur:"Nap Room",see_photo:"See activity photo",contact_title:"Contact Us",chat:"Chat on WhatsApp",
     footer_desc:"A safe and joyful place for children to learn, explore and grow.",
     quick_links:"Quick Links",
-    news_title:"Newsletter",news_desc:"Subscribe to get the latest news and updates.",
-    f_child:"Child's Name",f_age:"Child's Age",f_phone:"Parent Name / WhatsApp",f_submit:"Submit Registration"
   },
   id: {
     tagline:"Masa Depan Lebih Cerah",
     nav_home:"Beranda",nav_about:"Tentang",nav_programs:"Program",nav_gallery:"Galeri",nav_contact:"Kontak",
-    enroll_now:"Daftar Sekarang",
+    enroll_now:"Daftar via WhatsApp",
     kicker:"BERMAIN • BELAJAR • TUMBUH",
     hero_title:"Pikiran Ceria Masa Depan Cerah",
     hero_lead:"Ruang yang aman dan ceria bagi anak-anak untuk belajar, bereksplorasi, dan tumbuh lewat kasih sayang serta kreativitas.",
     discover_btn:"Lihat Program Kami",
     about_title:"Tentang Kami",
-    about_body:"Di Little Learners, kami menghadirkan suasana daycare yang hangat, suportif, dan kreatif untuk anak usia 3 hingga 12 tahun. Kami mendampingi tumbuh kembang unik setiap anak bersama guru peduli dan aktivitas bermakna.",
-    learn_more:"Selengkapnya Tentang Kami",
+    about_body:"Di DayCare, kami menghadirkan suasana daycare yang hangat, suportif, dan kreatif untuk anak usia 3 hingga 12 tahun. Kami mendampingi tumbuh kembang unik setiap anak bersama guru peduli dan aktivitas bermakna.",
+    learn_more:"Tanya Kami di WhatsApp",
     programs_title:"Program Kami",
     p1_title:"Pembelajaran Kreatif",p1_desc:"Seni, musik, dan imajinasi",
     p2_title:"Pendidikan Usia Dini",p2_desc:"Fondasi kuat untuk masa depan",
     p3_title:"Aktivitas Luar Ruang",p3_desc:"Jelajah, bermain, dan tumbuh",
     p4_title:"Keterampilan Hidup",p4_desc:"Membangun percaya diri dan kemandirian",
-    testi_title:"Kata Orang Tua",
-    t1_quote:'"Lingkungan yang hangat dan penuh perhatian untuk anak. Anak saya selalu semangat berangkat setiap hari!"',
-    t2_quote:'"Gurunya luar biasa dan benar-benar memahami kebutuhan anak. Sangat direkomendasikan!"',
-    t3_quote:'"Anak saya jauh lebih percaya diri dan kreatif sejak bergabung. Kami sangat senang!"',
+    testi_title:"Ruangan Daycare Kami",r_bermain:"Ruang Bermain",r_belajar:"Ruang Belajar",r_tidur:"Ruang Tidur",see_photo:"Lihat foto kegiatan",contact_title:"Hubungi Kami",chat:"Chat WhatsApp",
     footer_desc:"Tempat yang aman dan menyenangkan bagi anak untuk belajar, bereksplorasi, dan tumbuh.",
     quick_links:"Tautan Cepat",
-    news_title:"Buletin",news_desc:"Dapatkan info kegiatan dan kabar terbaru dari daycare kami.",
-    f_child:"Nama Anak",f_age:"Usia Anak",f_phone:"Nama Orang Tua / WhatsApp",f_submit:"Kirim Pendaftaran"
   }
 };
 
-let lang = "en";
-function showToast(msg){
-  const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  clearTimeout(t._timer);
-  t._timer = setTimeout(()=>t.classList.remove("show"), 3000);
-}
-
-document.getElementById("langToggle").addEventListener("click", ()=>{
-  lang = lang === "en" ? "id" : "en";
+let lang = "id";
+function applyLang(){
+  document.documentElement.lang = lang;
   document.getElementById("langLabel").textContent = lang.toUpperCase();
   document.getElementById("footLang").textContent = lang.toUpperCase();
   document.querySelectorAll("[data-i18n]").forEach(el=>{
-    const key = el.getAttribute("data-i18n");
-    if(I18N[lang][key]) el.textContent = I18N[lang][key];
+    const v = I18N[lang][el.dataset.i18n];
+    if(v) el.textContent = v;
   });
+}
+document.getElementById("langToggle").addEventListener("click", ()=>{
+  lang = lang === "en" ? "id" : "en"; applyLang();
 });
-
 document.getElementById("burgerBtn").addEventListener("click", ()=>{
   document.getElementById("navLinks").classList.toggle("open");
 });
 
-const modal = document.getElementById("enrollModal");
-function openModal(){ modal.classList.add("open"); }
-function closeModal(){ modal.classList.remove("open"); }
+// Tampilkan foto; kalau file belum ada, tampilkan petunjuk
+function loadPhoto(box, alt){
+  const img = new Image();
+  img.alt = alt;
+  img.onload = ()=>box.replaceChildren(img);
+  box.innerHTML = `<div><b>${box.dataset.icon}</b>Taruh foto di<br>${box.dataset.src}</div>`;
+  img.src = box.dataset.src;
+}
+document.querySelectorAll(".photo").forEach(b=>loadPhoto(b, "Ruangan daycare"));
+
+const FILES = {1:["kreatif","🎨"],2:["belajar","📖"],3:["luar","🌱"],4:["mandiri","🧩"]};
+const modal = document.getElementById("photoModal");
+let opener;
+function closeModal(){ modal.classList.remove("open"); opener?.focus(); }
+document.querySelectorAll(".prog-card").forEach(card=>card.addEventListener("click", ()=>{
+  opener = card;
+  const [file, icon] = FILES[card.dataset.p];
+  const title = I18N[lang]["p"+card.dataset.p+"_title"];
+  document.getElementById("modalTitle").textContent = title;
+  const box = document.createElement("div");
+  box.className = "photo";
+  box.dataset.src = `foto/kegiatan-${file}.jpg`;
+  box.dataset.icon = icon;
+  document.getElementById("modalPhoto").replaceChildren(box);
+  loadPhoto(box, title);
+  modal.classList.add("open");
+  document.getElementById("closeBtn").focus();
+}));
+document.getElementById("closeBtn").addEventListener("click", closeModal);
 modal.addEventListener("click", e=>{ if(e.target === modal) closeModal(); });
-
-document.getElementById("enrollForm").addEventListener("submit", e=>{
-  e.preventDefault();
-  const name = document.getElementById("childName").value.trim();
-  const data = {
-    childName: name,
-    age: document.getElementById("childAge").value,
-    parent: document.getElementById("parentPhone").value.trim(),
-    time: new Date().toISOString()
-  };
-  const saved = JSON.parse(localStorage.getItem("daycare_enrollments") || "[]");
-  saved.push(data);
-  localStorage.setItem("daycare_enrollments", JSON.stringify(saved));
-  e.target.reset();
-  closeModal();
-  showToast(lang === "en" ? `Registration received for ${name}!` : `Pendaftaran untuk ${name} berhasil tercatat!`);
-});
-
-document.getElementById("newsForm").addEventListener("submit", e=>{
-  e.preventDefault();
-  const email = document.getElementById("newsEmail").value.trim();
-  localStorage.setItem("daycare_newsletter_last", email);
-  e.target.reset();
-  showToast(lang === "en" ? "Subscribed to newsletter!" : "Berhasil berlangganan info terbaru!");
-});
+document.addEventListener("keydown", e=>{ if(e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+applyLang();
 </script>
 </body>
 </html>
